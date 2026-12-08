@@ -1,0 +1,115 @@
+#panel-catalogo { background: white; padding: 1.5rem; border: 1px solid var(--borde); border-radius: 8px; }
+#lista-catalogo { display:grid; gap:1rem; margin-top:1rem; }
+.programa-tarjeta, .subprograma-editor { border:1px solid var(--borde); border-radius:8px; padding:1.2rem; }
+.programa-tarjeta h3 { margin-top:0; }
+#editor-programa { width:min(65rem,94vw); max-height:90vh; overflow:auto; padding:1.5rem; border:1px solid var(--borde); border-top:4px solid var(--guinda); border-radius:8px; }
+#editor-programa label { display:flex; flex-direction:column; gap:.35rem; margin:.65rem 0; }
+#editor-programa input, #editor-programa textarea, #editor-programa select { font:inherit; padding:.6rem; border:1px solid var(--borde); border-radius:4px; width:100%; }
+#editor-programa textarea { min-height:4rem; }
+#editor-programa input[type=checkbox] { width:auto; align-self:flex-start; }
+#subprogramas-editor { display:grid; gap:1rem; margin:1rem 0; }
+.requisito-editor { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; padding:1rem; margin:.75rem 0; background:#f7f7f9; }
+.requisito-editor .acciones { grid-column:1/-1; }
+.ficha-preview { max-width:300px; max-height:230px; object-fit:contain; display:block; margin:.5rem 0; }
+#error-catalogo { color:#9f2241; white-space:pre-wrap; }
+#preview-menu { white-space:pre-wrap; background:#f7f7f9; padding:1rem; }
+@media(max-width:700px) { .requisito-editor { grid-template-columns:1fr; } }
+
+#editor-disponibilidad { width: min(640px, 90vw); border: 1px solid #ddd; border-radius: 12px; padding: 24px; }
+#campos-disponibilidad fieldset { margin: 16px 0; padding: 16px; border: 1px solid #ddd; }
+#campos-disponibilidad label { display: block; margin: 12px 0; }
+#campos-disponibilidad input[type=text] { display: block; width: 100%; padding: 10px; box-sizing: border-box; }
+
+#campos-disponibilidad input[type=checkbox] { display: inline-block; width: auto; margin: 0 0 0 12px; padding: 0; min-height: auto; }
+
+.limpieza-historial { margin-top: 32px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+
+/* Editor: dos columnas de subprogramas, cada una con sus requisitos. */
+#editor-programa { width: min(88rem, 96vw); padding: 0; border-radius: 14px; background: var(--fondo); color: var(--texto); box-shadow: 0 24px 80px #30303833; }
+#editor-programa > .encabezado-modal { position: sticky; top: 0; z-index: 2; margin: 0; padding: 1rem 1.5rem; background: var(--blanco); border-bottom: 1px solid var(--borde); }
+#editor-programa #titulo-editor { margin: 0; font-size: 1.4rem; color: var(--guinda-oscuro); }
+#editor-programa > p { margin: 1.25rem 1.5rem; padding: .85rem 1rem; border-left: 3px solid var(--guinda); background: var(--guinda-suave); color: var(--secundario); font-size: .9rem; }
+#editor-programa #form-programa { padding: 0 1.5rem 1.5rem; }
+#editor-programa #campos-programa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.25rem; padding: 1.25rem; background: var(--blanco); border: 1px solid var(--borde); border-radius: 10px; }
+#campos-programa > label:nth-child(3) { grid-column: 1 / -1; }
+#editor-programa label { min-width: 0; font-size: .85rem; font-weight: 600; color: var(--secundario); margin: .5rem 0; gap: .5rem; }
+#editor-programa :is(input, select, textarea) { min-width: 0; max-width: 100%; padding: .7rem .8rem; font-size: .95rem; font-weight: 400; color: var(--texto); background: var(--blanco); border-radius: 6px; }
+#editor-programa :is(input, select, textarea):disabled { background: var(--fondo); color: var(--secundario); }
+#editor-programa textarea { resize: vertical; min-height: 5rem; }
+#editor-programa input[type=file] { font-size: .8rem; padding: .6rem; }
+#editor-programa input::file-selector-button { border: 1px solid var(--borde); border-radius: 4px; background: var(--fondo); color: var(--texto); padding: .4rem .55rem; margin-right: .5rem; cursor: pointer; }
+#editor-programa label small { font-size: .75rem; font-weight: 400; overflow-wrap: anywhere; }
+#editor-programa #subprogramas-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+#editor-programa .subprograma-editor { min-width: 0; padding: 1.25rem; background: var(--blanco); border: 1px solid var(--borde); border-top: 4px solid var(--guinda); border-radius: 10px; box-shadow: 0 3px 12px #30303808; counter-reset: requisito; }
+#editor-programa .subprograma-editor > h3 { margin: -1.25rem -1.25rem 0; padding: 1rem 1.25rem; background: var(--guinda-suave); color: var(--guinda-oscuro); font-size: 1.1rem; }
+#editor-programa .subprograma-editor > .acciones { justify-content: flex-end; margin: .75rem 0 1rem; }
+#editor-programa .subprograma-editor > h4 { margin: 1.75rem 0 1rem; padding-top: 1.25rem; border-top: 2px solid var(--borde); color: var(--guinda-oscuro); font-size: 1rem; }
+#editor-programa .requisito-editor { display: flex; flex-direction: column; gap: .25rem; margin: 1rem 0; padding: 1rem; background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; }
+#editor-programa .requisito-editor::before { counter-increment: requisito; content: 'REQUISITO ' counter(requisito); font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: var(--guinda); margin-bottom: .35rem; }
+#editor-programa .requisito-editor .acciones { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .65rem; margin-top: .5rem; border-top: 1px solid var(--borde); }
+#editor-programa .requisito-editor button { padding: .45rem .6rem; font-size: .8rem; }
+#editor-programa label:has(input[type=checkbox]) { flex-direction: row; align-items: center; font-weight: 400; }
+#editor-programa input[type=checkbox] { flex-shrink: 0; margin: 0; accent-color: var(--guinda); }
+#editor-programa .ficha-preview { max-width: 100%; border: 1px solid var(--borde); border-radius: 6px; padding: .5rem; background: var(--fondo); }
+#editor-programa #preview-menu { border: 1px solid var(--borde); border-radius: 8px; background: var(--blanco); font-size: .85rem; overflow-wrap: anywhere; }
+#editor-programa #guardar-programa { background: var(--guinda); border-color: var(--guinda); color: var(--blanco); padding: .8rem 1.25rem; }
+@media (max-width: 850px) {
+    #editor-programa #subprogramas-editor, #editor-programa #campos-programa { grid-template-columns: minmax(0, 1fr); }
+    #editor-programa #form-programa { padding: 0 1rem 1rem; }
+    #editor-programa > p { margin: 1rem; }
+    #editor-programa > .encabezado-modal { padding: 1rem; }
+}
+
+/* Disponibilidad: misma jerarquía visual que el editor de programas. */
+#editor-disponibilidad { width: min(58rem, 94vw); max-height: 90vh; overflow: auto; padding: 1.5rem; border: 1px solid var(--borde); border-top: 4px solid var(--guinda); border-radius: 14px; background: var(--fondo); color: var(--texto); box-shadow: 0 24px 80px #30303833; }
+#editor-disponibilidad > h2 { margin: 0 0 1rem; color: var(--guinda-oscuro); font-size: 1.4rem; }
+#editor-disponibilidad > p { padding: .85rem 1rem; margin: 0 0 1.5rem; border-left: 3px solid var(--guinda); background: var(--guinda-suave); color: var(--secundario); font-size: .9rem; }
+#campos-disponibilidad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+#campos-disponibilidad fieldset { min-width: 0; margin: 0; padding: 1rem 1.25rem; border: 1px solid var(--borde); border-radius: 10px; background: var(--blanco); }
+#campos-disponibilidad legend { padding: .35rem .65rem; border-radius: 5px; background: var(--guinda-suave); color: var(--guinda-oscuro); font-size: 1rem; font-weight: 700; }
+#campos-disponibilidad label { margin: .75rem 0; color: var(--secundario); font-size: .85rem; font-weight: 600; }
+#campos-disponibilidad input[type=text] { margin-top: .5rem; padding: .7rem .8rem; border: 1px solid var(--borde); border-radius: 6px; font: inherit; font-size: .95rem; font-weight: 400; color: var(--texto); background: var(--blanco); }
+#campos-disponibilidad input[type=text]:disabled { background: var(--fondo); color: var(--secundario); }
+#campos-disponibilidad label:has(input[type=checkbox]) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--borde); color: var(--texto); }
+#campos-disponibilidad input[type=checkbox] { accent-color: var(--guinda); width: 1rem; height: 1rem; margin: 0; flex-shrink: 0; }
+#campos-disponibilidad > :not(fieldset) { grid-column: 1 / -1; min-width: 0; }
+#campos-disponibilidad > label { padding: 1.25rem; margin: .5rem 0 0; border: 1px solid var(--borde); border-top: 3px solid var(--guinda); border-radius: 10px; background: var(--blanco); color: var(--guinda-oscuro); }
+#campos-disponibilidad input[type=file] { display: block; width: 100%; max-width: 100%; margin-top: .75rem; padding: .6rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: var(--texto); font-size: .85rem; }
+#campos-disponibilidad input::file-selector-button { padding: .45rem .65rem; margin-right: .6rem; border: 1px solid var(--borde); border-radius: 4px; background: var(--blanco); color: var(--texto); cursor: pointer; }
+#campos-disponibilidad > p { margin: 0; color: var(--secundario); font-size: .85rem; overflow-wrap: anywhere; }
+#campos-disponibilidad > button { justify-self: start; }
+#form-disponibilidad > .acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .65rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+#form-disponibilidad button[type=submit] { background: var(--guinda); border-color: var(--guinda); color: var(--blanco); }
+#form-disponibilidad button[type=submit]:hover:not(:disabled) { background: var(--guinda-oscuro); }
+@media (max-width: 700px) {
+    #editor-disponibilidad { padding: 1rem; }
+    #campos-disponibilidad { grid-template-columns: minmax(0, 1fr); }
+}
+#campos-disponibilidad label:has(input[type=checkbox]) { flex-direction: row; }
+
+.cabecera-configuracion { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+#acceso-configuracion { max-width:28rem; margin:2rem auto; padding:1.5rem; background:var(--fondo); border:1px solid var(--borde); border-top:3px solid var(--guinda); border-radius:10px; }
+#form-pin label { display:block; color:var(--secundario); font-size:.9rem; }
+#pin-acceso { display:block; width:100%; margin:.6rem 0 1rem; padding:.7rem; border:1px solid var(--borde); border-radius:6px; font-size:1.2rem; letter-spacing:.35rem; }
+#form-pin button { background:var(--guinda); color:white; }
+#error-pin, #error-cambiar-pin { color:var(--guinda-oscuro); font-size:.9rem; }
+#contenido-configuracion[hidden], #cambiar-pin[hidden], #acceso-configuracion[hidden] { display:none; }
+
+/* PIN: seis posiciones, sin exponer los dígitos en la representación visual. */
+.pin-segmentado { position: relative; display: block; width: 100%; max-width: 22rem; margin: .8rem auto 1.2rem; border-radius: 8px; }
+.pin-posiciones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; padding: .6rem .35rem; pointer-events: none; }
+.pin-posicion { position: relative; display: flex; align-items: center; justify-content: center; height: 2.8rem; color: var(--guinda); font: 600 2rem/1 ui-monospace, monospace; }
+.pin-posicion:not(.lleno)::after { content: ''; width: 65%; height: 5px; border-radius: 5px; background: #c6c6ce; }
+.pin-segmentado:focus-within { outline: 2px solid var(--guinda-suave); outline-offset: 4px; }
+#form-pin .pin-segmentado input, #form-cambiar-pin .pin-segmentado input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: text; font-size: 1rem; }
+@media (max-width: 400px) { .pin-posiciones { gap: .3rem; } }
+
+@keyframes pin-vibracion {
+    0%, 100% { transform: translateX(0); }
+    15%, 45%, 75% { transform: translateX(-7px); }
+    30%, 60%, 90% { transform: translateX(7px); }
+}
+.pin-posiciones.pin-vibrar { animation: pin-vibracion .4s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+    .pin-posiciones.pin-vibrar { animation: none; opacity: .5; }
+}

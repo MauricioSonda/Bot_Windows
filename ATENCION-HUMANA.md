@@ -158,6 +158,18 @@ Después del nombre se pide el motivo de atención (`esperando_destino`). Las op
 
 ## Abrir la carpeta del expediente
 
-En los detalles, **Abrir carpeta del expediente** abre en Finder la carpeta de la inscripción seleccionada. Está deshabilitado cuando no hay una ruta registrada; si la ruta aún no existe, se informa sin crear carpetas vacías. También funciona en el historial mientras la carpeta siga disponible. Abre en la Mac que ejecuta el servidor, no en el equipo de un visitante remoto.
+En los detalles, **Abrir carpeta del expediente** abre en el Explorador de archivos la carpeta de la inscripción seleccionada. Está deshabilitado cuando no hay una ruta registrada; si la ruta aún no existe, se informa sin crear carpetas vacías. También funciona en el historial mientras la carpeta siga disponible. Abre en la computadora que ejecuta el servidor, no en el equipo de un visitante remoto.
 
 `POST /api/(clientes|atencion-humana|certeza|historial)/:id/abrir-carpeta?inscripcion=<id>` busca la ruta registrada en el servidor; no admite rutas arbitrarias del navegador. `carpetas-expedientes.js` comprueba la ruta real y su pertenencia a `CARPETA_EXPEDIENTES`, y ejecuta `/usr/bin/open` con argumentos separados. Conserva las comprobaciones de origen y token de las demás acciones.
+
+## Catálogo editable en Windows
+
+La versión de desarrollo inicia únicamente con `prueba` (sin distinguir mayúsculas). Los mensajes anteriores a «Listo» siguen excluidos.
+
+En **Programas** se puede consultar, crear, editar, activar y desactivar programas. Cada programa contiene subprogramas con alias, orden, imagen informativa, formato PDF y requisitos. Los subprogramas se reordenan con Subir/Bajar; los programas con el campo Orden. Los requisitos admiten instrucciones, respuesta en texto o archivo y obligatoriedad. El formato PDF genera su requisito obligatorio. Para activar se exige imagen, PDF y requisitos válidos. Certeza jurídica permite administrar sus trámites, alias y disponibilidad, conservando su nombre de rama y la atención personal. Las fichas y requisitos de esa rama se consultan en el catálogo, pero no activan recopilación automática.
+
+El catálogo reside en `catalogo-programas.json`; los archivos están en `assets/catalogo/`. No se eliminan programas ni subprogramas. Al desactivar se ocultan de nuevas inscripciones, pero los expedientes ya iniciados pueden terminar. Cambiar requisitos solo afecta a inscripciones nuevas. Las inscripciones conservan identificadores, nombres, rutas y una copia de los requisitos y fichas. Los menús enviados conservan su correspondencia numérica; una opción retirada solicita elegir de nuevo.
+
+Al iniciar el bot se completan los identificadores y las copias de configuración de clientes anteriores, sin mover expedientes ni sustituir sus requisitos. Si requiere guardar cambios en los clientes, crea un respaldo previo. Los respaldos de clientes y del catálogo se guardan en `respaldos-catalogo/` y no deben publicarse en Git.
+
+La API local `/api/catalogo` permite consultar; `/api/catalogo/programa` guarda un programa y `/api/catalogo/archivo` carga o consulta archivos. Exige token por ejecución, host local y origen válido para escrituras, además del token general cuando está configurado. La versión del catálogo evita sobrescribir cambios de otra ventana. Los archivos cargados se validan por contenido (JPG, PNG, WEBP o PDF, hasta 10 MB); al reemplazarlos se conservan los anteriores para los expedientes en curso. No se aplica una limpieza automática de archivos históricos.

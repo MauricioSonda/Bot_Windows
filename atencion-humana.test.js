@@ -109,7 +109,7 @@ test('Una opción inválida no avanza ni crea una solicitud', async (t) => {
     assert.equal(e.leer().length, 0);
 });
 
-test('Al marcar atendida, cualquier mensaje nuevo puede iniciar sin retomar automáticamente documentos anteriores', async (t) => {
+test('Al marcar atendida, cualquier mensaje permite iniciar sin retomar documentos anteriores', async (t) => {
     const cliente = {
         nombreCompleto: 'Cliente Prueba',
         estado: 'esperando_documento',

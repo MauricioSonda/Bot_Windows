@@ -43,7 +43,7 @@ function crearRevisiones({ archivo = ARCHIVO_REVISIONES } = {}) {
         const revisada = inscripciones.length > 0 && inscripciones.every((item) => item.revision.completa);
         const resultado = { ...persona, inscripciones, revisionPersonal: revisada ? 'revisado' : 'pendiente',
             validacionPersonal: validada ? 'validado' : revisada ? 'incompleto' : 'pendiente' };
-        const cierre = revisada ? data.historial.find((item) => item.firma === firmaPersona(resultado)) : null;
+        const cierre = revisada ? [...data.historial, ...(data.cierresConservados || [])].find((item) => item.firma === firmaPersona(resultado)) : null;
         return { ...resultado, atencionConfirmada: Boolean(cierre), atendidoEn: cierre?.atendidoEn || persona.atendidoEn };
     }
     function guardar(persona, inscripcionId, cambios) {
@@ -80,7 +80,7 @@ function crearRevisiones({ archivo = ARCHIVO_REVISIONES } = {}) {
         const resultado = preparar(persona, data);
         if (resultado.revisionPersonal !== 'revisado') throw errorRevision('Primero revise todos los documentos de todas las inscripciones de esta persona.', 409);
         const firma = firmaPersona(resultado);
-        let cierre = data.historial.find((item) => item.firma === firma);
+        let cierre = [...data.historial, ...(data.cierresConservados || [])].find((item) => item.firma === firma);
         if (!cierre) {
             cierre = { ...JSON.parse(JSON.stringify(resultado)), id: randomUUID(), firma,
                 estado: resultado.validacionPersonal === 'validado' ? 'validado_personalmente' : 'revisado_con_observaciones',
@@ -93,7 +93,7 @@ function crearRevisiones({ archivo = ARCHIVO_REVISIONES } = {}) {
     }
     function archivarAtencion(persona) {
         const data = leer();
-        if (!data.historial.some((item) => item.solicitudOrigenId === persona.id)) {
+        if (![...data.historial, ...(data.cierresConservados || [])].some((item) => item.solicitudOrigenId === persona.id)) {
             data.historial.push({ ...JSON.parse(JSON.stringify(persona)), id: randomUUID(),
                 solicitudOrigenId: persona.id, estado: 'atendido', validacionPersonal: 'no_aplica',
                 atendidoEn: persona.atendidoEn || new Date().toISOString(), inscripciones: [] });
@@ -101,7 +101,19 @@ function crearRevisiones({ archivo = ARCHIVO_REVISIONES } = {}) {
             fs.renameSync(`${archivo}.tmp`, archivo);
         }
     }
-    return { preparar, guardar, finalizar, archivarAtencion, historial: () => leer().historial };
+    function limpiarHistorial() {
+        const data = leer();
+        const eliminados = data.historial.length;
+        const cierres = [...(data.cierresConservados || []), ...data.historial.map(item => ({
+            firma: item.firma, solicitudOrigenId: item.solicitudOrigenId, atendidoEn: item.atendidoEn,
+        }))];
+        data.cierresConservados = [...new Map(cierres.map(item => [item.firma || item.solicitudOrigenId, item])).values()];
+        data.historial = [];
+        fs.writeFileSync(`${archivo}.tmp`, `${JSON.stringify(data, null, 2)}\n`, {mode:0o600});
+        fs.renameSync(`${archivo}.tmp`, archivo);
+        return { eliminados };
+    }
+    return { preparar, guardar, finalizar, archivarAtencion, limpiarHistorial, historial: () => leer().historial };
 }
 
 module.exports = { crearRevisiones };

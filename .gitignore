@@ -96,3 +96,8 @@ respaldos-rutas/
 *.zip
 .control-bot.json*
 *.lnk
+
+# Catálogo y credenciales locales
+respaldos-catalogo/
+catalogo-programas.json.tmp
+pin-configuracion.local.json*

@@ -1,0 +1,666 @@
+{
+  "version": 7,
+  "actualizadoEn": "2026-12-07T19:21:04.088Z",
+  "programas": [
+    {
+      "id": "programa-1",
+      "nombre": "Mejoramiento de vivienda",
+      "etiqueta": "Mejoramiento de vivienda",
+      "alias": [
+        "mejoramiento",
+        "mejora",
+        "mejoras",
+        "mejora de vivienda",
+        "mejoras de vivienda",
+        "mejoramiento vivienda",
+        "mejorar vivienda"
+      ],
+      "nombresAnteriores": [],
+      "estado": "inactivo",
+      "tipo": "programas",
+      "orden": 1,
+      "subprogramas": [
+        {
+          "id": "subprograma-1-1",
+          "nombre": "Piso firme",
+          "alias": [
+            "piso",
+            "pisos",
+            "piso firme",
+            "pisos firmes"
+          ],
+          "nombresAnteriores": [],
+          "estado": "activo",
+          "imagen": "assets/catalogo/Piso-Firme-2024.jpeg",
+          "formato": "assets/catalogo/FORMATO DE SOLICITUD 2026.pdf",
+          "documentos": [
+            {
+              "id": "INE",
+              "nombre": "Credencial INE (frente y reverso)",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "CURP",
+              "nombre": "CURP del solicitante",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Acta_Nacimiento",
+              "nombre": "Acta de nacimiento",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Fotografia_Predio",
+              "nombre": "Fotografía del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Comprobante_Domicilio",
+              "nombre": "Comprobante de domicilio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Propiedad_Predio",
+              "nombre": "Documento que acredite la propiedad del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Solicitud_Programa",
+              "nombre": "Escrito de solicitud del programa",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Formato_Solicitud",
+              "nombre": "Formato de solicitud CODESVI 2026 llenado",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            }
+          ]
+        },
+        {
+          "id": "subprograma-1-2",
+          "nombre": "Techo firme",
+          "alias": [
+            "techo",
+            "techos",
+            "techo firme",
+            "techos firmes",
+            "techado",
+            "techado firme"
+          ],
+          "nombresAnteriores": [],
+          "estado": "activo",
+          "imagen": "assets/catalogo/Techo-Firme-2024.jpeg",
+          "formato": "assets/catalogo/FORMATO DE SOLICITUD 2026.pdf",
+          "documentos": [
+            {
+              "id": "INE",
+              "nombre": "Credencial INE (frente y reverso)",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "CURP",
+              "nombre": "CURP del solicitante",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Acta_Nacimiento",
+              "nombre": "Acta de nacimiento",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Fotografia_Predio",
+              "nombre": "Fotografía del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Comprobante_Domicilio",
+              "nombre": "Comprobante de domicilio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Propiedad_Predio",
+              "nombre": "Documento que acredite la propiedad del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Solicitud_Programa",
+              "nombre": "Escrito de solicitud del programa",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Formato_Solicitud",
+              "nombre": "Formato de solicitud CODESVI 2026 llenado",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "programa-2",
+      "nombre": "Ampliación de vivienda",
+      "etiqueta": "Ampliación de vivienda",
+      "alias": [
+        "ampliacion",
+        "ampliaciones",
+        "ampliar",
+        "ampliacion vivienda",
+        "ampliar vivienda"
+      ],
+      "nombresAnteriores": [],
+      "estado": "inactivo",
+      "tipo": "programas",
+      "orden": 2,
+      "subprogramas": [
+        {
+          "id": "subprograma-2-1",
+          "nombre": "Recámara",
+          "alias": [
+            "recamara",
+            "recamaras",
+            "habitacion",
+            "habitaciones",
+            "dormitorio",
+            "dormitorios",
+            "cuarto de dormir",
+            "cuarto para dormir",
+            "cuarto dormitorio"
+          ],
+          "nombresAnteriores": [],
+          "estado": "activo",
+          "imagen": "assets/catalogo/Recamara-2024.jpeg",
+          "formato": "assets/catalogo/FORMATO DE SOLICITUD 2026.pdf",
+          "documentos": [
+            {
+              "id": "INE",
+              "nombre": "Credencial INE (frente y reverso)",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "CURP",
+              "nombre": "CURP del solicitante",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Acta_Nacimiento",
+              "nombre": "Acta de nacimiento",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Fotografia_Predio",
+              "nombre": "Fotografía del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Comprobante_Domicilio",
+              "nombre": "Comprobante de domicilio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Propiedad_Predio",
+              "nombre": "Documento que acredite la propiedad del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Solicitud_Programa",
+              "nombre": "Escrito de solicitud del programa",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Formato_Solicitud",
+              "nombre": "Formato de solicitud CODESVI 2026 llenado",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            }
+          ]
+        },
+        {
+          "id": "subprograma-2-2",
+          "nombre": "Cuarto de baño",
+          "alias": [
+            "cuarto",
+            "cuartos",
+            "bano",
+            "banos",
+            "cuarto de bano",
+            "cuartos de bano",
+            "cuarto para bano",
+            "cuarto bano",
+            "cuarto del bano",
+            "cuarto para el bano",
+            "sanitario",
+            "sanitarios",
+            "cuarto sanitario"
+          ],
+          "nombresAnteriores": [],
+          "estado": "activo",
+          "imagen": "assets/catalogo/Cuarto-para-Bano-2024.jpeg",
+          "formato": "assets/catalogo/FORMATO DE SOLICITUD 2026.pdf",
+          "documentos": [
+            {
+              "id": "INE",
+              "nombre": "Credencial INE (frente y reverso)",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "CURP",
+              "nombre": "CURP del solicitante",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Acta_Nacimiento",
+              "nombre": "Acta de nacimiento",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Fotografia_Predio",
+              "nombre": "Fotografía del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Comprobante_Domicilio",
+              "nombre": "Comprobante de domicilio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Propiedad_Predio",
+              "nombre": "Documento que acredite la propiedad del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Solicitud_Programa",
+              "nombre": "Escrito de solicitud del programa",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Formato_Solicitud",
+              "nombre": "Formato de solicitud CODESVI 2026 llenado",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "programa-3",
+      "nombre": "Certeza jurídica",
+      "etiqueta": "Certeza jurídica",
+      "alias": [
+        "certeza",
+        "certeza juridica",
+        "certeza legal",
+        "tramite juridico"
+      ],
+      "nombresAnteriores": [],
+      "estado": "activo",
+      "tipo": "certeza",
+      "subprogramas": [
+        {
+          "id": "subprograma-3-2",
+          "nombre": "Escrituración",
+          "alias": [
+            "escrituracion",
+            "escrituraciones",
+            "escritura",
+            "escrituras",
+            "escriturar",
+            "escriturar predio",
+            "escriturar terreno",
+            "escritura de predio",
+            "escritura de terreno",
+            "escrituracion de predio",
+            "escrituracion de terreno"
+          ],
+          "nombresAnteriores": [],
+          "estado": "activo",
+          "imagen": "assets/catalogo/Escrituracion.jpg",
+          "formato": null,
+          "documentos": [
+            {
+              "id": "Carta_Liberacion",
+              "nombre": "Carta de liberación",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Actas_Nacimiento",
+              "nombre": "Actas de nacimiento de las personas que aparecen en la carta de liberación",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Identificaciones",
+              "nombre": "Identificaciones personales de quienes aparecen en la carta de liberación",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "CURP",
+              "nombre": "CURP de quienes aparecen en la carta de liberación",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Asignacion_Predio",
+              "nombre": "Carta de asignación del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Predial",
+              "nombre": "Comprobante de pago del impuesto predial al día",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Comprobante_Catastral",
+              "nombre": "Comprobante domiciliario catastral",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Contacto",
+              "nombre": "Teléfono o dirección donde se pueda localizar al posesionario del predio",
+              "tipo": "texto",
+              "instrucciones": "",
+              "opcional": false
+            },
+            {
+              "id": "Pago_Escrituracion",
+              "nombre": "Comprobante de pago del derecho de escrituración",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Cesion_Derechos",
+              "nombre": "Documentación del cesionario, si tiene cesión de derechos",
+              "opcional": true,
+              "instrucciones": "",
+              "tipo": "archivo"
+            },
+            {
+              "id": "Liberacion_Credito_Alterno",
+              "nombre": "Copia de la carta de liberación de crédito alterno, si cuenta con uno",
+              "opcional": true,
+              "instrucciones": "",
+              "tipo": "archivo"
+            }
+          ]
+        },
+        {
+          "id": "subprograma-3-1",
+          "nombre": "Regularización",
+          "alias": [
+            "regularizacion",
+            "regularizaciones",
+            "regularizar",
+            "regularizar predio",
+            "regularizar terreno",
+            "regularizacion de predio",
+            "regularizacion de terreno",
+            "regularizacion del predio",
+            "regularizacion del terreno",
+            "regularizacion predio",
+            "regularizacion terreno"
+          ],
+          "nombresAnteriores": [],
+          "estado": "activo",
+          "imagen": "assets/catalogo/Regularizacion.jpg",
+          "formato": null,
+          "documentos": [
+            {
+              "id": "Actas_Nacimiento",
+              "nombre": "Actas de nacimiento del solicitante y, si corresponde, cónyuge e hijos",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Estado_Civil",
+              "nombre": "Documento de matrimonio, divorcio, soltería o separación, según su caso",
+              "opcional": true,
+              "instrucciones": "",
+              "tipo": "archivo"
+            },
+            {
+              "id": "INE",
+              "nombre": "Identificaciones INE del solicitante y, si corresponde, cónyuge e hijos mayores",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "CURP",
+              "nombre": "CURP del solicitante y, si corresponde, cónyuge e hijos",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Certificados_No_Propiedad",
+              "nombre": "Certificados negativos de propiedad actuales de todos los mayores de edad",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Domicilio_Antiguo",
+              "nombre": "Comprobante de domicilio antiguo a nombre del solicitante o cónyuge",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Domicilio_Reciente",
+              "nombre": "Comprobante de domicilio reciente a nombre del solicitante o cónyuge",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Ingresos",
+              "nombre": "Comprobante de ingresos actual",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Croquis",
+              "nombre": "Croquis de ubicación",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            }
+          ]
+        }
+      ],
+      "orden": 3
+    },
+    {
+      "id": "programa-4",
+      "nombre": "Equipamiento",
+      "etiqueta": "Equipamiento (estufas ecologicas)",
+      "alias": [
+        "equipamiento",
+        "equipar",
+        "equipo",
+        "estufa",
+        "estufas",
+        "estufa ecologica",
+        "estufas ecologicas",
+        "estufa de lena",
+        "estufas de lena",
+        "estufa ahorradora",
+        "estufas ahorradoras"
+      ],
+      "nombresAnteriores": [],
+      "estado": "inactivo",
+      "tipo": "programas",
+      "orden": 4,
+      "subprogramas": [
+        {
+          "id": "subprograma-4-1",
+          "nombre": "Estufas ecológicas",
+          "alias": [
+            "estufa",
+            "estufas",
+            "estufa ecologica",
+            "estufas ecologicas",
+            "ecologica",
+            "ecologicas",
+            "estufa de lena",
+            "estufas de lena",
+            "estufa ahorradora",
+            "estufas ahorradoras",
+            "estufa ahorradora de lena"
+          ],
+          "nombresAnteriores": [],
+          "estado": "activo",
+          "imagen": "assets/catalogo/Estufa-Ecologica-2024.jpeg",
+          "formato": "assets/catalogo/FORMATO DE SOLICITUD 2026.pdf",
+          "documentos": [
+            {
+              "id": "INE",
+              "nombre": "Credencial INE (frente y reverso)",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "CURP",
+              "nombre": "CURP del solicitante",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Acta_Nacimiento",
+              "nombre": "Acta de nacimiento",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Fotografia_Predio",
+              "nombre": "Fotografía del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Comprobante_Domicilio",
+              "nombre": "Comprobante de domicilio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Propiedad_Predio",
+              "nombre": "Documento que acredite la propiedad del predio",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Solicitud_Programa",
+              "nombre": "Escrito de solicitud del programa",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            },
+            {
+              "id": "Formato_Solicitud",
+              "nombre": "Formato de solicitud CODESVI 2026 llenado",
+              "instrucciones": "",
+              "tipo": "archivo",
+              "opcional": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "disponibilidad": {
+    "certeza": {
+      "todoElAnio": true,
+      "inicio": "",
+      "fin": ""
+    },
+    "apoyos": {
+      "todoElAnio": false,
+      "inicio": "2027-09-01",
+      "fin": "2027-11-30"
+    }
+  }
+}

@@ -92,3 +92,12 @@ Si falla una descarga, revise Internet y repita el mismo comando. Si el puerto e
 El iniciador prefiere Google Chrome ya instalado en Windows (Program Files o AppData del usuario). Si no existe, prepara el Chrome de Puppeteer; repara solo su versión incompleta y no descarga `chrome-headless-shell`. Si la descarga o extracción falla, muestra la causa concreta e intenta instalar Google Chrome mediante WinGet, que puede solicitar autorización de Windows. El bot recibe exactamente la ruta de Chrome que fue verificada. También puede configurar `BOT_CHROME_PATH` para una instalación en otra ubicación.
 
 Las dependencias se instalan por separado y se conservan al reintentar la descarga. No necesita borrar `datos-locales`, sesiones ni expedientes. Los avisos de dependencias antiguas o de auditoría de npm son independientes de los errores de descarga; no ejecute `npm audit fix --force` como reparación de Chrome.
+
+
+## Configuración de programas actualizada
+
+El dashboard permite administrar programas, requisitos, imágenes, periodos informativos y el PDF general de solicitud. El acceso está protegido por el PIN inicial distribuido mediante hash en `pin-configuracion.json`. Cambiar PIN guarda la credencial únicamente en `pin-configuracion.local.json`, excluido de Git. Se bloquea al salir del apartado o tras diez minutos de inactividad.
+
+Windows conserva activación con cualquier mensaje nuevo recibido después del inicio, retraso inicial de 2:30 a 3 minutos y cinco segundos en las siguientes interacciones. Los mensajes anteriores al arranque no activan el bot.
+
+Borrar todos los registros requiere escribir BORRAR y reinicia clientes, inscripciones, solicitudes, revisiones e historial. No elimina carpetas de expedientes, documentos, configuración de programas ni el PIN local.

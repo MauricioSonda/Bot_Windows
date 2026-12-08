@@ -33,14 +33,21 @@ function mostrarError(texto = '') {
 }
 
 async function consultar(ruta, opciones = {}, comoBlob = false) {
+    const sesionInicial = window.SeguridadConfiguracion?.token();
     const response = await fetch(ruta, {
         ...opciones,
         headers: {
             ...(config.controlToken && ruta.startsWith('/api/control/') ? { 'X-Bot-Control': config.controlToken } : {}),
+            ...(ruta.startsWith('/api/catalogo') ? { 'X-Catalogo-Token': config.catalogoToken, 'X-Configuracion-Sesion': window.SeguridadConfiguracion?.token() || '' } : {}),
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
             ...opciones.headers,
         },
     });
+    if (ruta.startsWith('/api/catalogo') && !ruta.startsWith('/api/catalogo/seguridad/') && sesionInicial !== window.SeguridadConfiguracion?.token()) throw new Error('La configuración se bloqueó.');
+    if (response.status === 401 && ruta.startsWith('/api/catalogo')) {
+        if (!ruta.endsWith('/entrar')) window.SeguridadConfiguracion?.bloquear();
+        const error = await response.json(); throw Object.assign(new Error(error.error || 'Configuración bloqueada.'), {status:response.status});
+    }
     if (response.status === 401) {
         $('acceso').hidden = false;
         throw new Error(
@@ -50,7 +57,7 @@ async function consultar(ruta, opciones = {}, comoBlob = false) {
     if (response.ok && comoBlob) return response.blob();
     const data = await response.json();
     if (!response.ok)
-        throw new Error(data.error || 'No se pudo completar la consulta.');
+        throw Object.assign(new Error(data.error || 'No se pudo completar la consulta.'), {status:response.status});
     return data;
 }
 

@@ -7,6 +7,9 @@
         <link rel="stylesheet" href="/dashboard.css" />
         <script src="/dashboard-config.js" defer></script>
         <script src="/dashboard.js" defer></script>
+        <script src="/seguridad-configuracion.js" defer></script>
+        <script src="/catalogo.js" defer></script>
+        <link rel="stylesheet" href="/catalogo.css" />
     </head>
     <body>
         <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
@@ -22,6 +25,7 @@
                 <button type="button" data-vista="certeza">Certeza jurídica<span>Escrituración y Regularización</span></button>
                 <button type="button" data-vista="clientes">Clientes del bot<span>Inscripciones y documentos</span></button>
                 <button type="button" data-vista="historial">Historial de atención<span>Personas atendidas y expedientes validados</span></button>
+                <button type="button" id="nav-programas">Configuración de programas<span>Catálogo, requisitos y archivos</span></button>
             </nav>
         </aside>
         <main id="contenido">
@@ -96,6 +100,48 @@
                 </table>
             </div>
             </section>
+            <section id="panel-catalogo" hidden>
+                <div class="cabecera-configuracion"><h2>Configuración de programas</h2><button id="cambiar-pin" type="button" hidden>Cambiar PIN</button></div>
+                <div id="acceso-configuracion"><p>Introduzca su PIN para acceder a la configuración.</p><form id="form-pin"><label>PIN de seis dígitos<input id="pin-acceso" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required autocomplete="current-password"></label><p id="error-pin" role="alert"></p></form></div>
+                <div id="contenido-configuracion" hidden>
+                <p>Administre las opciones que ofrece el bot. Desactivar impide nuevas inscripciones; los expedientes iniciados conservan sus requisitos.</p>
+                <div class="acciones"><button id="editar-disponibilidad" type="button">Periodos de disponibilidad</button><button id="crear-programa" type="button">Crear programa</button><button id="recargar-catalogo" type="button">Actualizar catálogo</button></div>
+                <p id="aviso-catalogo" role="status"></p>
+                <div id="lista-catalogo"></div>
+                <section class="limpieza-historial">
+                    <h3>Restablecer registros del bot</h3>
+                    <p>Borra clientes, inscripciones, solicitudes, revisiones e historial para permitir nuevas inscripciones. Conserva las carpetas y documentos del escritorio y la configuración de programas.</p>
+                    <button id="limpiar-historial" type="button">Borrar todos los registros</button>
+                    <p id="resultado-limpieza" role="status"></p>
+                </section>
+                </div>
+            </section>
+            <dialog id="modal-pin" class="confirmacion-sistema" aria-labelledby="titulo-pin">
+                <form id="form-cambiar-pin"><h2 id="titulo-pin">Cambiar PIN local</h2><p>Este cambio solo se aplica en esta computadora.</p>
+                <label>PIN actual<input name="actual" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="current-password"></label>
+                <label>Nuevo PIN de seis dígitos<input name="nuevo" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="new-password"></label>
+                <label>Confirmar nuevo PIN<input name="confirmar" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="new-password"></label>
+                <p id="error-cambiar-pin" role="alert"></p><div class="acciones"><button type="button" id="cerrar-pin">Cancelar</button><button type="submit" class="confirmacion-principal">Guardar PIN</button></div></form>
+            </dialog>
+            <dialog id="editor-disponibilidad" aria-labelledby="titulo-disponibilidad">
+                <h2 id="titulo-disponibilidad">Periodos de disponibilidad</h2>
+                <p>Información que el bot comunica al consultar requisitos. Las fechas no activan ni desactivan programas.</p>
+                <form id="form-disponibilidad"><div id="campos-disponibilidad"></div>
+                <p id="error-disponibilidad" role="status"></p>
+                <div class="acciones"><button type="submit">Guardar periodos</button><button type="button" id="cerrar-disponibilidad">Cerrar</button></div></form>
+            </dialog>
+            <dialog id="editor-programa" aria-labelledby="titulo-editor">
+                <div class="encabezado-modal"><h2 id="titulo-editor">Editar programa</h2><button type="button" id="cerrar-editor">Cerrar</button></div>
+                <p>Los cambios se aplican a nuevas inscripciones. Guarde como borrador mientras prepara los archivos. Certeza jurídica conserva su atención personal.</p>
+                <form id="form-programa">
+                    <div id="campos-programa"></div>
+                    <h3>Subprogramas</h3><div id="subprogramas-editor"></div>
+                    <button type="button" id="agregar-subprograma">Agregar subprograma</button>
+                    <h3>Vista previa del menú</h3><pre id="preview-menu"></pre>
+                    <p id="error-catalogo" role="alert"></p>
+                    <button type="submit" id="guardar-programa">Guardar cambios</button>
+                </form>
+            </dialog>
             <dialog id="detalle" hidden aria-labelledby="titulo-detalle">
                 <div class="encabezado-modal">
                 <div><p class="etiqueta-seccion">EXPEDIENTE DEL CLIENTE</p>

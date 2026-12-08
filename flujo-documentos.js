@@ -3,11 +3,11 @@ const { obtenerRequisitos } = require('./requisitos');
 const { crearExpediente, guardarDocumento } = require('./documentos');
 const MENSAJES = require('./mensajes');
 const { obtenerInscripciones, programasDisponibles } = require('./inscripciones');
-const { formatearOpciones } = require('./programas');
+const { formatearOpciones, guardarMenu } = require('./programas');
 const { registrarIntentoIncorrecto, reiniciarIntentos } = require('./intentos-documentos');
 
 async function enviarFicha(message, customer, update) {
-    const config = obtenerRequisitos(customer.subprograma);
+    const config = customer.fichaInscripcion || obtenerRequisitos(customer.subprogramaId || customer.subprograma);
     update({ estado: 'enviando_ficha' });
     try {
         await message.reply(MessageMedia.fromFilePath(config.imagen));
@@ -23,11 +23,12 @@ async function enviarFicha(message, customer, update) {
 }
 
 async function iniciarDocumentos(message, customer, update) {
-    const config = obtenerRequisitos(customer.subprograma);
+    const config = obtenerRequisitos(customer.subprogramaId || customer.subprograma);
     const expediente = crearExpediente(customer.nombreCompleto, message.from, customer.programa);
     update({
         ...expediente,
         requisitos: config.documentos,
+        fichaInscripcion: config,
         documentos: {},
         indiceDocumento: 0,
     });
@@ -170,7 +171,7 @@ async function avanzar(message, customer, update) {
         );
         const disponibles = programasDisponibles(customer);
         if (disponibles.length) {
-            update({ estado: 'esperando_otro_programa' });
+            update({ estado: 'esperando_otro_programa', menuProgramas: guardarMenu(disponibles) });
             await message.reply(MENSAJES.OTRO_PROGRAMA(formatearOpciones(disponibles)));
         } else await message.reply(MENSAJES.SIN_PROGRAMAS);
     } else {

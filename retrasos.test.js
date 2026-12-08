@@ -13,11 +13,11 @@ function escenario(body = 'prueba', extra = {}) {
         async downloadMedia() { assert.equal(this, original); return 'archivo'; },
     };
     const control = crearRespuestaConRetraso(original, { esperar: async (ms) => esperas.push(ms),
-        ahora: () => 1000, recibidoEn: 1000, aleatorio: () => 0, ...extra });
+        ahora: () => 1000, recibidoEn: 1000, config: { ...CONFIG, REPLY_DELAY_ENABLED: true }, aleatorio: () => 0, ...extra });
     return { ...control, esperas, respuestas };
 }
 
-test('Retrasos activos: primer mensaje entre 150 y 180 segundos; flujo de 5 segundos', () => {
+test('Retrasos activos en Windows: primer mensaje entre 150 y 180 segundos; flujo de 5 segundos', () => {
     assert.equal(CONFIG.REPLY_DELAY_ENABLED, true);
     assert.equal(CONFIG.MIN_REPLY_DELAY_MS, 150000);
     assert.equal(CONFIG.MAX_REPLY_DELAY_MS, 180000);
@@ -95,7 +95,7 @@ test('El procesador real aplica el retraso inicial y los 5 segundos en nombre, p
     const { EventEmitter } = require('events');
     const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'codesvi-tiempo-flujo-'));
     t.after(() => fs.rmSync(carpeta, { recursive: true, force: true }));
-    const config = { ...CONFIG, ARCHIVO_CLIENTES: path.join(carpeta, 'clientes.json'),
+    const config = { ...CONFIG, REPLY_DELAY_ENABLED: true, ARCHIVO_CLIENTES: path.join(carpeta, 'clientes.json'),
         ARCHIVO_ATENCION_HUMANA: path.join(carpeta, 'atencion.json'), ARCHIVO_REVISIONES: path.join(carpeta, 'revisiones.json'),
         CARPETA_DATOS: carpeta, CARPETA_EXPEDIENTES: path.join(carpeta, 'expedientes') };
     let destruido = 0, servidorCerrado = 0;
@@ -131,6 +131,8 @@ test('El procesador real aplica el retraso inicial y los 5 segundos en nombre, p
         return esperas.slice(inicio);
     };
     assert.deepEqual(await enviar('Hola'), [150000]);
+    assert.deepEqual(await enviar('', 'sticker'), []);
+    // La activación ya ocurrió con Hola; Windows acepta cualquier mensaje nuevo.
     assert.equal(respuestas.length, 2);
     assert.deepEqual(await enviar('Persona Prueba'), [5000]);
     assert.deepEqual(await enviar('2'), [5000]);
@@ -147,7 +149,7 @@ test('El procesador real aplica el retraso inicial y los 5 segundos en nombre, p
     client.emit('message', { from: '789@c.us', type: 'chat', body: 'Ayer', timestamp: Math.floor(Date.now() / 1000) - 86400,
         id: { _serialized: 'anterior' }, reply: async (texto) => respuestas.push(texto) });
     assert.equal(vm.runInContext("messageQueues.has('789@c.us')", contexto), false);
-    const reciente = { from: '789@c.us', type: 'sticker', body: '', timestamp: Math.floor(Date.now() / 1000) + 2,
+    const reciente = { from: '789@c.us', type: 'chat', body: 'prueba', timestamp: Math.floor(Date.now() / 1000) + 2,
         id: { _serialized: 'nuevo' }, reply: async (texto) => respuestas.push(texto) };
     client.emit('message', reciente);
     client.emit('message', { ...reciente, id: { _serialized: 'otro-saludo' } });

@@ -175,3 +175,24 @@ dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
     dd { margin-bottom: .6rem; }
 }
 @media (prefers-reduced-motion: no-preference) { button, input, select { transition: background-color .12s ease, border-color .12s ease; } }
+
+/* Avisos y confirmaciones con la identidad visual del dashboard. */
+:is(#aviso-catalogo, #resultado-limpieza, #error-disponibilidad, #error-catalogo, #resultado-carpeta, #error-revision, #error):not(:empty) {
+    padding: .85rem 1rem; border: 1px solid var(--borde); border-left: 4px solid var(--guinda);
+    border-radius: 8px; background: var(--guinda-suave); color: var(--guinda-oscuro);
+    font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+:is(#aviso-catalogo, #resultado-limpieza, #error-disponibilidad, #error-catalogo, #resultado-carpeta):empty { display: none; }
+.confirmacion-sistema { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 0;
+    color: var(--texto); background: var(--blanco); border: 1px solid var(--borde); border-top: 5px solid var(--guinda);
+    border-radius: 12px; box-shadow: 0 20px 60px #30303833; }
+.confirmacion-sistema::backdrop { background: #30303888; backdrop-filter: blur(3px); }
+.confirmacion-sistema form { padding: 24px; }
+.confirmacion-sistema h2 { margin: 0 0 12px; font-size: 1.25rem; color: var(--guinda-oscuro); }
+.confirmacion-sistema p { margin: 0 0 20px; color: var(--secundario); }
+.confirmacion-sistema label { display: block; font-weight: 600; }
+.confirmacion-sistema input { display: block; width: 100%; margin: 8px 0 20px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 6px; }
+.confirmacion-sistema .acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.confirmacion-sistema .confirmacion-principal { background: var(--guinda); color: white; border-color: var(--guinda); }
+.confirmacion-sistema .confirmacion-principal:hover:not(:disabled) { background: var(--guinda-oscuro); }
+.confirmacion-sistema button:disabled { cursor: not-allowed; }

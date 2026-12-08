@@ -1,3 +1,7 @@
+const { crearSeguridad } = require('./seguridad-configuracion');
+const { randomUUID } = require('crypto');
+const { catalogo: catalogoLocal } = require('./catalogo-programas');
+const { atenderCatalogo } = require('./api-catalogo');
 const http = require('http');
 const { timingSafeEqual } = require('crypto');
 const fs = require('fs');
@@ -20,7 +24,11 @@ function crearServidorAtencion({
     leerArchivo = leerArchivoRegistrado,
     revisiones = crearRevisiones(),
     controlBot = null,
+    catalogo = catalogoLocal,
+    limpiarDatos = null,
+    seguridad = crearSeguridad(),
 } = {}) {
+    const catalogoToken = randomUUID();
     return http.createServer(async (request, response) => {
         const responder = (status, data) => {
             response.writeHead(status, {
@@ -35,6 +43,9 @@ function crearServidorAtencion({
             '/': ['index.html', 'text/html; charset=utf-8'],
             '/dashboard.css': ['dashboard.css', 'text/css; charset=utf-8'],
             '/dashboard.js': ['dashboard.js', 'text/javascript; charset=utf-8'],
+            '/seguridad-configuracion.js': ['seguridad-configuracion.js', 'text/javascript; charset=utf-8'],
+            '/catalogo.js': ['catalogo.js', 'text/javascript; charset=utf-8'],
+            '/catalogo.css': ['catalogo.css', 'text/css; charset=utf-8'],
         };
         if (
             request.method === 'GET' &&
@@ -47,7 +58,7 @@ function crearServidorAtencion({
                     ? fs.readFileSync(
                           path.join(__dirname, 'dashboard', entry[0]),
                       )
-                    : `window.DASHBOARD_CONFIG = ${JSON.stringify({ actualizacionMs: DASHBOARD.ACTUALIZACION_MS, requiereToken: Boolean(API_ATENCION.TOKEN), controlToken: controlBot?.token || null })};`;
+                    : `window.DASHBOARD_CONFIG = ${JSON.stringify({ catalogoToken, actualizacionMs: DASHBOARD.ACTUALIZACION_MS, requiereToken: Boolean(API_ATENCION.TOKEN), controlToken: controlBot?.token || null })};`;
                 response.writeHead(200, {
                     'Content-Type': entry
                         ? entry[1]
@@ -74,6 +85,7 @@ function crearServidorAtencion({
                 return;
             }
         }
+        if (url.pathname.startsWith('/api/catalogo')) { await atenderCatalogo({ request, response, url, responder, catalogo, token: catalogoToken, revisiones, limpiarDatos, seguridad }); return; }
         function registros(source) {
             if (source === 'historial') return revisiones.historial();
             const botClientes = clientes();

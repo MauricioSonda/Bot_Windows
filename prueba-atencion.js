@@ -1,9 +1,13 @@
+const { limpiarRegistros } = require('./limpiar-registros');
+const { migrarCatalogoClientes } = require('./migrar-catalogo-clientes');
+const { buscar } = require('./catalogo-programas');
 const path = require('path');
 const fs = require('fs');
 const qrcode = require('qrcode-terminal');
 const { Client, LocalAuth } = require('./index');
 const {
     encontrarOpcion,
+    guardarMenu, resolverMenu,
     encontrarPrograma,
     formatearOpciones,
 } = require('./programas');
@@ -14,7 +18,7 @@ const { crearRespuestaConRetraso } = require('./retrasos');
 const { crearControlAtencion, registrarSolicitud, leerSolicitudes } = require('./atencion-humana');
 const { crearControlConversaciones } = require('./control-conversaciones');
 const { adquirirInstancia, solicitarControl } = require('./control-ejecucion');
-const { crearFlujoDestino } = require('./flujo-destino');
+const { crearFlujoDestino, mostrarDestino } = require('./flujo-destino');
 const { iniciarDashboardLocal } = require('./dashboard-local');
 const { resolverTelefono } = require('./telefonos');
 const { listarClientes } = require('./datos-dashboard');
@@ -229,7 +233,7 @@ client.on('message_create', (message) => {
 const messageQueues = new Map();
 const iniciosReservados = new Set();
 function esEstadoInicio(cliente) {
-    return !cliente?.estado || ['completado', 'error_activacion', 'inicio_pendiente', 'atencion_resuelta'].includes(cliente.estado);
+    return !cliente?.estado || ['completado', 'error_activacion', 'inicio_pendiente', 'atencion_resuelta', 'consulta_cancelada'].includes(cliente.estado);
 }
 client.on('message', (message) => {
     if (!control.aceptar(message) || iniciosReservados.has(message.from) || customerData[message.from]?.estado === 'activando') return;
@@ -288,6 +292,7 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
             await message.reply(MENSAJES.SIN_PROGRAMAS);
             return;
         }
+        updateCustomer(message.from, { menuProgramas: guardarMenu(programasDisponibles(customer)) });
         await message.reply(
             MENSAJES.MOSTRAR_PROGRAMAS(
                 customer.nombreCompleto,
@@ -337,6 +342,7 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
             nombreCompleto: null,
             programa: null,
             subprograma: null,
+            programaId: null, subprogramaId: null, fichaInscripcion: null, menuProgramas: null, menuSubprogramas: null,
             estado: 'activando',
             iniciadoEn: new Date().toISOString(),
             completadoEn: null,
@@ -369,7 +375,7 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
 
     if (
         !currentState ||
-        ['activando', 'completado', 'error_activacion'].includes(currentState)
+        ['activando', 'completado', 'error_activacion', 'consulta_cancelada'].includes(currentState)
     ) {
         console.log('Mensaje directo ignorado: no activa el bot.');
         return;
@@ -397,7 +403,7 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
                 automatizacionAceptadaEn: null,
             });
             console.log('Nombre completo guardado localmente.');
-            await message.reply(MENSAJES.ELEGIR_DESTINO(fullText));
+            await mostrarDestino(message, { ...customer, nombreCompleto: fullText }, updateCustomer);
             console.log(
                 'Opciones de Certeza jurídica o programas enviadas.',
             );
@@ -417,11 +423,12 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
             return;
         }
         const programs = programasDisponibles(customer);
-        const selectedProgram = encontrarOpcion(fullText, programs) ||
-            (!/^\d+$/.test(fullText) && programs.includes(encontrarPrograma(fullText)) ? encontrarPrograma(fullText) : null);
+        if (!programs.length) { await message.reply(MENSAJES.SIN_OPCIONES_ACTIVAS); return; }
+        const selectedProgram = resolverMenu(fullText, customer.menuProgramas, programs);
 
         if (!selectedProgram) {
-            console.log('Programa no reconocido.');
+            updateCustomer(message.from, { menuProgramas: guardarMenu(programs) });
+            console.log('Programa no reconocido o ya no disponible.');
             try {
                 await message.reply(
                     MENSAJES.PROGRAMA_NO_RECONOCIDO(
@@ -441,6 +448,8 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
         try {
             updateCustomer(message.from, {
                 programa: selectedProgram,
+                programaId: buscar(selectedProgram)?.id, subprogramaId: null, fichaInscripcion: null,
+                menuSubprogramas: guardarMenu(subprograms),
                 estado: 'esperando_subprograma',
                 subprograma: null,
                 completadoEn: null,
@@ -466,11 +475,19 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
     }
 
     if (currentState === 'esperando_subprograma') {
-        const subprograms = subprogramasDisponibles(customer, customer.programa);
-        const selectedSubprogram = encontrarOpcion(fullText, subprograms);
+        const subprograms = subprogramasDisponibles(customer, customer.programaId || customer.programa);
+        if (!subprograms.length) {
+            const disponibles = programasDisponibles(customer);
+            updateCustomer(message.from, { estado: 'esperando_programa', menuProgramas: guardarMenu(disponibles) });
+            await message.reply(MENSAJES.OPCION_RETIRADA);
+            await message.reply(disponibles.length ? MENSAJES.MOSTRAR_PROGRAMAS(customer.nombreCompleto, formatearOpciones(disponibles)) : MENSAJES.SIN_OPCIONES_ACTIVAS);
+            return;
+        }
+        const selectedSubprogram = resolverMenu(fullText, customer.menuSubprogramas, subprograms);
 
         if (!selectedSubprogram) {
-            console.log('Subprograma no reconocido.');
+            updateCustomer(message.from, { menuSubprogramas: guardarMenu(subprograms) });
+            console.log('Subprograma no reconocido o ya no disponible.');
             try {
                 await message.reply(
                     MENSAJES.SUBPROGRAMA_NO_RECONOCIDO(
@@ -489,6 +506,8 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
         try {
             updateCustomer(message.from, {
                 subprograma: selectedSubprogram,
+                subprogramaId: buscar(selectedSubprogram)?.id,
+                programa: buscar(customer.programaId || customer.programa)?.nombre || customer.programa,
                 estado: 'enviando_ficha',
                 completadoEn: null,
             });
@@ -505,9 +524,29 @@ async function procesarMensaje(message, recibidoEn = Date.now(), contexto = cont
     }
 }
 
+let limpiezaEnCurso = false;
+async function limpiarDatosBot() {
+    if (limpiezaEnCurso) throw Object.assign(new Error('Ya hay una limpieza en curso.'), {status:409});
+    limpiezaEnCurso = true;
+    const conectado = control.estado().conectado;
+    control.desactivar();
+    try {
+        // Espera a que terminen también descargas o respuestas ya iniciadas.
+        await Promise.allSettled([...messageQueues.values()]);
+        const resultado = limpiarRegistros();
+        for (const id of Object.keys(customerData)) delete customerData[id];
+        messageQueues.clear(); activationsInProgress.clear(); iniciosReservados.clear(); telefonosConsultados.clear();
+        return resultado;
+    } finally {
+        limpiezaEnCurso = false;
+        if (conectado && clientIsReady && !deteniendo) control.activar();
+    }
+}
+
 async function iniciarBot() {
     try {
         instancia = adquirirInstancia(CONFIG.ARCHIVO_CONTROL);
+        migrarCatalogoClientes(customerData, CUSTOMER_DATA_FILE);
         dashboardLocal = await iniciarDashboardLocal(client, {
             controlBot: { token: instancia.token, estado: control.estado, apagar: apagarBot,
                 mostrar: () => dashboardLocal?.mostrar(),
@@ -515,6 +554,7 @@ async function iniciarBot() {
                 accionChat: (id, accion) => accion === 'pausar' ? control.pausar(id) : accion === 'reanudar' ? control.reanudar(id)
                     : (control.derivar(id), control.estadoChat(id)) },
             clientes: () => listarClientes(customerData),
+            limpiarDatos: limpiarDatosBot,
             alAtender: (solicitud) => {
                 control.atendida(solicitud);
                 const cliente = customerData[solicitud.contactoId];

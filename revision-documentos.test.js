@@ -144,3 +144,20 @@ test('Con 1 o 4 programas, un solo documento sin revisar bloquea; todos rechazad
         assert.equal(revisiones.historial()[0].estado, 'revisado_con_observaciones');
     }
 });
+
+test('Limpiar historial preserva documentos, revisiones y cierre de personas sin rearchivar', t => {
+    const {persona, revisiones, archivo, ruta} = escenario(t);
+    const preparada = () => revisiones.preparar(prepararEstadoDocumentos(persona));
+    for (const id of ['exp1','exp2']) revisiones.guardar(preparada(),id,cambios(preparada(),id,'validado'));
+    revisiones.finalizar(preparada());
+    revisiones.archivarAtencion({id:'certeza-1',nombreCompleto:'Ejemplo'});
+    const antes=JSON.parse(fs.readFileSync(archivo)).expedientes;
+    assert.equal(revisiones.limpiarHistorial().eliminados,2);
+    assert.deepEqual(revisiones.historial(),[]);
+    assert.deepEqual(JSON.parse(fs.readFileSync(archivo)).expedientes,antes);
+    assert.equal(fs.readFileSync(ruta,'utf8'),'archivo de prueba');
+    assert.equal(preparada().atencionConfirmada,true);
+    revisiones.finalizar(preparada());revisiones.archivarAtencion({id:'certeza-1'});
+    assert.deepEqual(revisiones.historial(),[]);
+    assert.equal(revisiones.limpiarHistorial().eliminados,0);
+});

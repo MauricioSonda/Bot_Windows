@@ -1,3 +1,4 @@
+const { buscar } = require('./catalogo-programas');
 const { obtenerProgramas, obtenerSubprogramas } = require('./programas');
 const { CERTEZA } = require('./configuracion');
 
@@ -8,6 +9,7 @@ function obtenerInscripciones(cliente = {}) {
             id: cliente.expedienteId || `${cliente.programa}/${cliente.subprograma}`,
             expedienteId: cliente.expedienteId,
             programa: cliente.programa, subprograma: cliente.subprograma,
+            programaId: cliente.programaId, subprogramaId: cliente.subprogramaId, fichaInscripcion: cliente.fichaInscripcion,
             carpetaExpediente: cliente.carpetaExpediente,
             documentos: cliente.documentos || {}, requisitos: cliente.requisitos || [],
             iniciadoEn: cliente.iniciadoEn, completadoEn: cliente.completadoEn, estado: 'completado',
@@ -19,7 +21,7 @@ function obtenerInscripciones(cliente = {}) {
 function subprogramasDisponibles(cliente, programa) {
     const inscritos = obtenerInscripciones(cliente);
     return obtenerSubprogramas(programa).filter((subprograma) =>
-        !inscritos.some((item) => item.programa === programa && item.subprograma === subprograma));
+        !inscritos.some((item) => (item.subprogramaId || buscar(item.subprograma)?.id) === buscar(subprograma)?.id));
 }
 
 function programasDisponibles(cliente) {

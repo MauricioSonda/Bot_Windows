@@ -131,7 +131,7 @@ function crearControlAtencion({
                   )
                 : null;
 
-        const ayudaPermitida = cliente && !['activando', 'esperando_nombre', 'esperando_destino', 'esperando_tramite_certeza', 'error_activacion'].includes(cliente.estado) && cliente.destinoAtencion !== 'certeza';
+        const ayudaPermitida = cliente && !['informacion_programa', 'informacion_subprograma', 'consulta_cancelada', 'activando', 'esperando_nombre', 'esperando_destino', 'esperando_tramite_certeza', 'error_activacion'].includes(cliente.estado) && cliente.destinoAtencion !== 'certeza';
         if ((texto === CONFIG.COMANDOS.AYUDA && ayudaPermitida) || opcion?.id === 'personal') {
             const solicitud = registrar(
                 message.from,
